@@ -1,0 +1,35 @@
+# Welcome to the RPi3withOpenCV wiki!
+
+The purpose of this project is to port the current RoHAWKtics image processing system from Java/GRIP to C/C++ using openCV.  The advantage of using GRIP is the simplicity of designing the image processing pipeline and being able to experiment and adjust in real time.  The disadvantage is the complexity of installation and performance issues.  There are three reasons to move away from Java/GRIP.
+
+1. No need for a Java VM which has exhibited memory issues
+2. GRIP does not support direct input of a web cam on RPi3
+  * With GRIP, the web cam was captured using the 'streamer' app, the stream compressed and output as a video stream.  GRIP then reads the video stream, decompress and provide the frame to the image processing pipeline.  This approach introduces significant delays in the system.
+  * With the openCV C/C++ implementation, the web cam can be captured directly and frames provided immediately to the image processing pipeline.  No compression/decompression is required.  This saves memory and reduces delays.
+3. GRIP provides no way to save images or overlay information on the image or output video stream.
+  * With the openCV C/C++ implementation, targeting images can be captured and images or the output video stream can be overlayed with important information
+
+## Tasks
+
+1. Install RPi OS with OpenCV
+  * TEST: run one of the included OpenCV examples
+2. Set up your computer for cross compiling
+  * compile and debug on your computer
+  * deploy to the RPi
+  * TEST: write a 'Hello World' app, deploy to RPi and debug
+3. Using OpenCV, write an app that captures the webcam and displays it in a window on the RPi display
+  * TEST: view the window and ensure that it is displaying what the webcam is seeing
+4. Modify the app to capture frames and write the frames to the same window on the RPi display
+5. Modify the app to write every 10th frame to disk in addition to displaying it on the RPi display
+6. Convert the grip image processing pipeline to OpenCV
+  * the input to the pipeline should be frames from the webcam
+  * the output should be a window on the RPi display
+  * this should highlight the target somehow (bounding box, highlight color, etc)
+  * the coordinates of the target data should be overlayed on the image
+7. Install the NetworkTables project on the RPi and build the NetworkTables library
+8. Add the NetworkTables to the program and write the target data to the NetworkTables
+  * ensure that the NetworkTable names and formats are the same as what is in the GRIP pipeline
+9. Add a sequence number, time, or unique ID to each frame
+10. Add the ability to READ from the NetworkTables an indicator that a frame with the specified identifier should be stored
+  * e.g. if the entry is -1 do nothing, if the entry is positive, write that frame to a file
+  * this allow the RoboRIO to tell the RPi to save a specific frame (e.g. the frame used to 'fire')
