@@ -21,6 +21,9 @@ While completing these steps, document, on the [[Results|Results]] page, the com
   * compile and debug on your computer
   * deploy to the RPi
   * TEST: write a 'Hello World' app, deploy to RPi and debug
+3. Write an OpenCV 'Hello World' app, deploy to RPi and debug
+  * This should use OpenCV to create a window and display 'Hello World' in the window
+  * TEST: does the windows appear and does it correctly display 'Hello World'
 3. Using OpenCV, write an app that captures the webcam and displays it in a window on the RPi display
   * TEST: view the window and ensure that it is displaying what the webcam is seeing
 4. Modify the app to capture frames and write the frames to the same window on the RPi display
