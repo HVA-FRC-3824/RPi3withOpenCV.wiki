@@ -20,16 +20,23 @@ The purpose of this project is to port the current RoHAWKtics image processing s
 3. Using OpenCV, write an app that captures the webcam and displays it in a window on the RPi display
   * TEST: view the window and ensure that it is displaying what the webcam is seeing
 4. Modify the app to capture frames and write the frames to the same window on the RPi display
-5. Modify the app to write every 10th frame to disk in addition to displaying it on the RPi display
+  * TEST: view the window and ensure that it is displaying what the webcam is seeing
+5. Modify the app to write every 10th frame to the file system in addition to displaying it on the RPi display
+  * TEST: verify the images are being written to disk on the RPi
 6. Convert the grip image processing pipeline to OpenCV
   * the input to the pipeline should be frames from the webcam
   * the output should be a window on the RPi display
   * this should highlight the target somehow (bounding box, highlight color, etc)
   * the coordinates of the target data should be overlayed on the image
+  * TEST: verify that the targets are being identified and the data is being overlayed on the image
 7. Install the NetworkTables project on the RPi and build the NetworkTables library
+  * TEST: verify that the library is built
 8. Add the NetworkTables to the program and write the target data to the NetworkTables
   * ensure that the NetworkTable names and formats are the same as what is in the GRIP pipeline
+  * TEST: verify that the NetworkTables contain the correct data
 9. Add a sequence number, time, or unique ID to each frame
+  * TEST: verify that the data in the NetworkTables includes the frame identifier
 10. Add the ability to READ from the NetworkTables an indicator that a frame with the specified identifier should be stored
   * e.g. if the entry is -1 do nothing, if the entry is positive, write that frame to a file
   * this allows the RoboRIO to tell the RPi to save a specific frame (e.g. the frame used to 'fire')
+  * TEST: Use the RoboRIO to write the trigger data to the NetworkTables and ensure that the specified frame is stored to the RPi file system
