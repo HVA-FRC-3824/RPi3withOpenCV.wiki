@@ -11,7 +11,7 @@ The purpose of this project is to port the current RoHAWKtics image processing s
 
 ## Tasks
 
-While completing these steps, document, on the [Results] page, the completion of each step, the process and the outcome.  If there are any errors, update this page with the corrections.
+While completing these steps, document, on the [[Results|Results]] page, the completion of each step, the process and the outcome.  If there are any errors, update this page with the corrections.
 1. Install RPi OS with OpenCV
   * http://www.pyimagesearch.com/2016/04/18/install-guide-raspberry-pi-3-raspbian-jessie-opencv-3/
   * TEST: run one of the included OpenCV examples
