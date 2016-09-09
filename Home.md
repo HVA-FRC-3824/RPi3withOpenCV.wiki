@@ -32,4 +32,4 @@ The purpose of this project is to port the current RoHAWKtics image processing s
 9. Add a sequence number, time, or unique ID to each frame
 10. Add the ability to READ from the NetworkTables an indicator that a frame with the specified identifier should be stored
   * e.g. if the entry is -1 do nothing, if the entry is positive, write that frame to a file
-  * this allow the RoboRIO to tell the RPi to save a specific frame (e.g. the frame used to 'fire')
+  * this allows the RoboRIO to tell the RPi to save a specific frame (e.g. the frame used to 'fire')
