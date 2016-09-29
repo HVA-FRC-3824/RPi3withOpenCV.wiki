@@ -18,6 +18,7 @@ While completing these steps, document, on the [[Results|Results]] page, the com
   * TEST: run one of the included OpenCV examples
 2. Set up your computer for cross compiling
   * http://raspberrypi.stackexchange.com/questions/1/how-do-i-build-a-gcc-4-7-toolchain-for-cross-compiling
+  * https://launchpad.net/gcc-arm-embedded
   * compile and debug on your computer
   * deploy to the RPi
   * TEST: write a 'Hello World' app, deploy to RPi and debug
