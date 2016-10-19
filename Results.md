@@ -14,3 +14,7 @@ _NOTE: rsync installed with homebrew_
 
 Ran with
 `ssh pi@raspberrypi '/home/pi/test'`
+_NOTE: `ssh -X pi@raspberrypi` starts a remote x11 session on a system with x11 installed
+This should allow you to see opencv windows
+`/etc/x11/xsession` starts the desktop, but isn't neccessary
+
