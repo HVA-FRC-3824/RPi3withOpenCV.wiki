@@ -55,12 +55,13 @@ Most idiot proof way to do this is just copy all the files to your /usr/local/bi
 
 9. Set `OpenCV_DIR` to the path to your current directory
 
-10. Build and run an opencv program like before (In a different folder), but tell cmake where you build opencv for the raspberry pi by setting the OpenCV_DIR cmake variable
-..EX: `cmake -DOpenCV_DIR=$OpenCV_DIR`
-..CMake with save this setting in `CMakeCache.txt`
-_TODO: Is there a better way to do this?_
-_TODO: Also do you need to build opencv?_
-_TODO: Need to test linking to pi_ 
+10. Build and run an opencv program like before (In a different folder), but tell cmake where you build opencv for the raspberry pi by setting the OpenCV_DIR cmake variable  
+..EX: `cmake -DOpenCV_DIR=$OpenCV_DIR`  
+..CMake with save this setting in `CMakeCache.txt`  
+
+_TODO: Is there a better way to do this?_  
+_TODO: Also do you need to build opencv?_  
+_TODO: Need to test linking to pi_  
 
 [opencv master]: https://github.com/opencv/opencv
 [opencv cross docs]: http://docs.opencv.org/3.0-beta/doc/tutorials/introduction/crosscompilation/arm_crosscompile_with_cmake.html#arm-linux-cross-compile)
