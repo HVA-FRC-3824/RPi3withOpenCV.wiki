@@ -13,10 +13,10 @@ The purpose of this project is to port the current RoHAWKtics image processing s
 
 While completing these steps, document, on the [[Results|Results]] page, the completion of each step, the process and the outcome.  If there are any errors, update this page with the corrections.
 
-1. Install RPi OS with OpenCV
+- [x] 1. Install RPi OS with OpenCV
   * http://www.pyimagesearch.com/2016/04/18/install-guide-raspberry-pi-3-raspbian-jessie-opencv-3/
   * TEST: run one of the included OpenCV examples
-2. Set up your computer for cross compiling
+- [x] 2. Set up your computer for cross compiling
   * http://raspberrypi.stackexchange.com/questions/1/how-do-i-build-a-gcc-4-7-toolchain-for-cross-compiling
   * https://launchpad.net/gcc-arm-embedded
   * http://crosstool-ng.org
@@ -24,30 +24,30 @@ While completing these steps, document, on the [[Results|Results]] page, the com
   * deploy to the RPi
   * TEST: write a 'Hello World' app, deploy to RPi and debug
   * GIT: check the app into the 'master' branch
-3. Write an OpenCV 'Hello World' app, deploy to RPi and debug
+-[ ] 3. Write an OpenCV 'Hello World' app, deploy to RPi and debug
   * GIT: create an 'openCV_HW' branch
   * This should use OpenCV to create a window and display 'Hello World' in the window
   * TEST: does the windows appear and does it correctly display 'Hello World'
   * GIT: check the app into the 'openCV_HW' branch
   * GIT: merge the 'openCV_HW' branch into 'master'
   * GIT: delete the 'openCV_HW' branch
-3. Using OpenCV, write an app that captures the webcam steam and displays it in a window on the RPi display
+- [ ] 3. Using OpenCV, write an app that captures the webcam steam and displays it in a window on the RPi display
   * GIT: create a 'webcam' branch
   * TEST: view the window and ensure that it is displaying what the webcam is seeing
   * GIT: check the code into the 'webcam' branch
   * GIT: merge the 'webcam' branch into 'master'
-4. Modify the app to capture frames and write the frames to the same window on the RPi display
+- [ ] 4. Modify the app to capture frames and write the frames to the same window on the RPi display
   * GIT: do development in the 'webcam' branch
   * TEST: view the window and ensure that it is displaying what the webcam is seeing
   * GIT: check the code into the 'webcam' branch
   * GIT: merge the 'webcam' branch into 'master'
   * GIT: delete the 'webcam' branch
-5. Modify the app to write every 10th frame to the file system in addition to displaying it on the RPi display
+- [ ] 5. Modify the app to write every 10th frame to the file system in addition to displaying it on the RPi display
   * GIT: create a 'webcam_archive' branch
   * TEST: verify the images are being written to disk on the RPi
   * GIT: check the code into the 'webcam_archive' branch
   * GIT: do NOT delete the 'webcam_archive' branch
-6. Convert the grip image processing pipeline to OpenCV
+- [ ] 6. Convert the grip image processing pipeline to OpenCV
   * GIT: switch to the 'master' branch
   * GIT: create 'image_processing' branch
   * the input to the pipeline should be frames from the webcam
@@ -58,20 +58,20 @@ While completing these steps, document, on the [[Results|Results]] page, the com
   * GIT: check the code into the 'image_processing' branch
   * GIT: merge the 'image_processing' into master
   * GIT: do NOT delete the 'image_processing' branch
-7. Install the NetworkTables project on the RPi and build the NetworkTables library
+- [ ] 7. Install the NetworkTables project on the RPi and build the NetworkTables library
   * TEST: verify that the library is built
-8. Add the NetworkTables to the program and write the target data to the NetworkTables
+- [ ] 8. Add the NetworkTables to the program and write the target data to the NetworkTables
   * GIT: create a 'network_tables' branch
   * ensure that the NetworkTable names and formats are the same as what is in the GRIP pipeline
   * TEST: verify that the NetworkTables contain the correct data
   * GIT: check the code into 'network_tables'
   * GIT: merge the 'network_tables' into 'master'
-9. Add a sequence number, time, or unique ID to each frame
+- [ ] 9. Add a sequence number, time, or unique ID to each frame
   * GIT: work in the 'network_tables' branch
   * TEST: verify that the data in the NetworkTables includes the frame identifier
   * GIT: check the code into the 'network_tables'
   * GIT: merge the 'network_tables' into 'master'
-10. Add the ability to READ from the NetworkTables an indicator that a frame with the specified identifier should be stored
+- [ ] 10. Add the ability to READ from the NetworkTables an indicator that a frame with the specified identifier should be stored
   * GIT: work in the 'network_tables' branch
   * e.g. if the entry is -1 do nothing, if the entry is positive, write that frame to a file
   * this allows the RoboRIO to tell the RPi to save a specific frame (e.g. the frame used to 'fire')
