@@ -43,10 +43,11 @@ This should allow you to see opencv windows
 5. Edit the line that looks with `set(GNU_MACHINE "arm-linux-gnueabi" ...` replacing what is in the first quotes with the toolchain you want to use (in this case it would be `set(GNU_MACHINE "armv8-rpi3-linux-gnueabi"`)  
 ..Save that file  
 
-6. Make sure the toolchain files (bunch of files that start with "armv8-rpi3-linux-gnueabihf" in the `bin` folder ) are in your path.  
-Most idiot proof way to do this is just copy all the files to your /usr/local/bin folder, but there are better ways (use google)  
+6. Export environment variables `CC` and `CXX` to be the location of the toolchain
+..EX: `export CC=/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/armv8-rpi3-linux-gnueabihf-gcc`
+`export CXX=/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/armv8-rpi3-linux-gnueabihf-g++`
 
-6. Make a directory for cross compiling code and change working directory to it (cmake will load your current folder with files, so make sure you are in the right one  
+7. Make a directory for cross compiling code and change working directory to it (cmake will load your current folder with files, so make sure you are in the right one  
 
 7. Run cmake to setup the project: `cmake -DCMAKE_TOOLCHAIN_FILE=<path to the .cmake file created earlier> <path to opencv`  
 ..EX: `cmake -DCMAKE_TOOLCHAIN_FILE=../../opencv/platforms/linux/arm-rpi3.toolchain.cmake ../../opencv`  
