@@ -33,27 +33,27 @@ This should allow you to see opencv windows
 1. Downloaded latest opencv code (`git checkout -b "v3.1.0" https://github.com/opencv/opencv`
 ..* Be sure to have cmake installed (`brew install cmake`, etc.)    
 
-2. Export environment variables `CC`, `CXX`, and `OpenCV_DIR` to tell cmake where the compiler and and opencv files are
-..*EX: `export CC=/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/armv8-rpi3-linux-gnueabihf-gcc`
-..*`export CXX=/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/armv8-rpi3-linux-gnueabihf-g++`
+2. Export environment variables `CC`, `CXX`, and `OpenCV_DIR` to tell cmake where the compiler and and opencv files are  
+..*EX: `export CC=/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/armv8-rpi3-linux-gnueabihf-gcc`  
+..*`export CXX=/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/armv8-rpi3-linux-gnueabihf-g++`  
 ..*`export OpenCV_DIR=$(pwd)`
 
-4. Export environment variables `CC`, `CXX`, and `OpenCV_DIR` to tell cmake where the compiler and and opencv files are
-..*EX: `export CC=/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/armv8-rpi3-linux-gnueabihf-gcc`
-..*`export CXX=/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/armv8-rpi3-linux-gnueabihf-g++`
-..*`export OpenCV_DIR=$(pwd)`
+4. Export environment variables `CC`, `CXX`, and `OpenCV_DIR` to tell cmake where the compiler and and opencv files are  
+..*EX: `export CC=/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/armv8-rpi3-linux-gnueabihf-gcc`  
+..*`export CXX=/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/armv8-rpi3-linux-gnueabihf-g++`  
+..*`export OpenCV_DIR=$(pwd)`  
 
-5. Make a directory for cross compiling opencv code. 
+5. Make a directory for cross compiling opencv code.  
 ..* cmake will load your current folder with files, so make sure you change your working directory to it
 
-6. Run cmake to setup the opencv project: `cmake <path to opencv>`
+6. Run cmake to setup the opencv project: `cmake <path to opencv>`  
 ..EX: `cmake ../../opencv`
 
-7. Watch as cmake loads your current directory with files
+7. Watch as cmake loads your current directory with files  
 ..* When it's done, build opencv with the `make` command (this will take a while)
 ..* NOTE: I can't get opencv to build on my computer.. we might just try copying the .dylib files from the pi
 
-8. Build and run an opencv program like before (In a different folder). 
+8. Build and run an opencv program like before (In a different folder).  
 cmake will use the CC, CXX, and OpenCV_DIR variables to configure the project and will attempt to use .dylib files from `$OpenCV_DIR/bin/` folder.
 
 [opencv master]: https://github.com/opencv/opencv
