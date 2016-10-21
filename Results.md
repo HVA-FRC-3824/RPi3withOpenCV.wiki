@@ -40,7 +40,7 @@ This should allow you to see opencv windows
 4. Make a new configuration for the raspberry pi (called mine `arm-rpi3.toolchain.cmake`) by copying an existing one  
 ..(I copied `arm-gnueabi.toolchain.cmake`. This could be different depending on which version of the opencv source you have, make sure get the right one)    
 
-5. Edit the line that looks with `set(GNU_MACHINE "arm-something-linux-gnu" ...` replacing what is in the first quotes with the toolchain you want to use (in this case it would be `set(GNU_MACHINE "armv8-rpi3-linux-gnueabihf"`)  
+5. Edit the line that looks with `set(GNU_MACHINE "arm-linux-gnueabi" ...` replacing what is in the first quotes with the toolchain you want to use (in this case it would be `set(GNU_MACHINE "armv8-rpi3-linux-gnueabi"`)  
 ..Save that file  
 
 6. Make sure the toolchain files (bunch of files that start with "armv8-rpi3-linux-gnueabihf" in the `bin` folder ) are in your path.  
