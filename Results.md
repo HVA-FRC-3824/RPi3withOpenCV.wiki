@@ -28,25 +28,39 @@ This should allow you to see opencv windows
 6. Ran with `./DisplayImage`
 
 ## Cross Compiling opencv code
-(Referenced [opencv docs][opencv cross docs]
-1. Downloaded latest opencv code from [opencv master] branch (you could also get the pre-packaged version, but the cmake files are configured differently and will require slightly different steps)  
-2. Be sure to have cmake installed (`brew install cmake`)  
+*(Referenced [opencv docs][opencv cross docs] for cross compiling)* 
+
+1. Downloaded latest opencv code from [opencv master] branch (you could also get the pre-packaged version, but the cmake files are configured differently and will require slightly different steps)    
+
+2. Be sure to have cmake installed (`brew install cmake`)    
+
 3. Open opencv source code and navigate to `platforms/linux/`  
-..(this folder has cmake configurations for various linux platforms)  
+..(this folder has cmake configurations for various linux platforms)    
+
 4. Make a new configuration for the raspberry pi (called mine `arm-rpi3.toolchain.cmake`) by copying an existing one  
-..(I copied `arm-gnueabi.toolchain.cmake`. This could be different depending on which version of the opencv source you have, make sure get the right one)  
+..(I copied `arm-gnueabi.toolchain.cmake`. This could be different depending on which version of the opencv source you have, make sure get the right one)    
+
 5. Edit the line that looks with `set(GNU_MACHINE "arm-something-linux-gnu" ...` replacing what is in the first quotes with the toolchain you want to use (in this case it would be `set(GNU_MACHINE "armv8-rpi3-linux-gnueabihf"`)  
 ..Save that file  
+
+
 6. Make sure the toolchain files (bunch of files that start with "armv8-rpi3-linux-gnueabihf" in the `bin` folder ) are in your path.  
 Most idiot proof way to do this is just copy all the files to your /usr/local/bin folder, but there are better ways (use google)  
+
+
 6. Make a directory for cross compiling code and change working directory to it (cmake will load your current folder with files, so make sure you are in the right one  
+
+
 7. Run cmake to setup the project: `cmake -DCMAKE_TOOLCHAIN_FILE=<path to the .cmake file created earlier> <path to opencv`  
 ..EX: `cmake -DCMAKE_TOOLCHAIN_FILE=../../opencv/platforms/linux/arm-rpi3.toolchain.cmake ../../opencv`  
+
+
 8. Watch as cmake loads your current directory with files  
+
+
 9. Build and run an opencv program like before  
 
 [opencv master]: https://github.com/opencv/opencv
-[opencv cross docs]: http://docs.opencv.org/3.0-beta/doc/tutorials/introduction/crosscompilation/arm_crosscompile_with_cmake.html#arm-linux-cross-compile) for cross compiling
-
+[opencv cross docs]: http://docs.opencv.org/3.0-beta/doc/tutorials/introduction/crosscompilation/arm_crosscompile_with_cmake.html#arm-linux-cross-compile)
 [DisplayImage.cpp]: https://github.com/HVA-FRC-3824/RPi3withOpenCV/blob/master/testOpenCVOnPi/DisplayImage.cpp
 [CMakeLists.txt]: https://github.com/HVA-FRC-3824/RPi3withOpenCV/blob/master/testOpenCVOnPi/CMakeLists.txt
