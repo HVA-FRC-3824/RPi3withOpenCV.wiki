@@ -53,7 +53,9 @@ Most idiot proof way to do this is just copy all the files to your /usr/local/bi
 
 8. Watch as cmake loads your current directory with files  
 
-9. Build and run an opencv program like before  
+9. Set `OpenCV_DIR` to the path to your current directory
+
+10. Build and run an opencv program like before (In a different folder)
 
 [opencv master]: https://github.com/opencv/opencv
 [opencv cross docs]: http://docs.opencv.org/3.0-beta/doc/tutorials/introduction/crosscompilation/arm_crosscompile_with_cmake.html#arm-linux-cross-compile)
