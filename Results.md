@@ -53,7 +53,7 @@ Most idiot proof way to do this is just copy all the files to your /usr/local/bi
 
 8. Watch as cmake loads your current directory with files  
 
-9. Set `OpenCV_DIR` to the path to your current directory
+9. Set `OpenCV_DIR` to the path to your current directory (or just copy the path)
 
 10. Build and run an opencv program like before (In a different folder), but tell cmake where you build opencv for the raspberry pi by setting the OpenCV_DIR cmake variable  
 ..EX: `cmake -DOpenCV_DIR=$OpenCV_DIR`  
