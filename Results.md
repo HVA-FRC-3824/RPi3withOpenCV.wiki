@@ -15,7 +15,7 @@ _NOTE: rsync installed with homebrew_
 
 Ran with
 `ssh pi@raspberrypi '/home/pi/test'`
-_NOTE: `ssh -X pi@raspberrypi` starts a remote x11 session on a system with x11 installed
+_NOTE: `ssh -X pi@raspberrypi` starts a remote xserver session on a system with [xquartz] installed
 This should allow you to see opencv windows
 `/etc/x11/xsession` starts the desktop, but isn't neccessary
 
@@ -43,20 +43,15 @@ This should allow you to see opencv windows
 5. Edit the line that looks with `set(GNU_MACHINE "arm-something-linux-gnu" ...` replacing what is in the first quotes with the toolchain you want to use (in this case it would be `set(GNU_MACHINE "armv8-rpi3-linux-gnueabihf"`)  
 ..Save that file  
 
-
 6. Make sure the toolchain files (bunch of files that start with "armv8-rpi3-linux-gnueabihf" in the `bin` folder ) are in your path.  
 Most idiot proof way to do this is just copy all the files to your /usr/local/bin folder, but there are better ways (use google)  
 
-
 6. Make a directory for cross compiling code and change working directory to it (cmake will load your current folder with files, so make sure you are in the right one  
-
 
 7. Run cmake to setup the project: `cmake -DCMAKE_TOOLCHAIN_FILE=<path to the .cmake file created earlier> <path to opencv`  
 ..EX: `cmake -DCMAKE_TOOLCHAIN_FILE=../../opencv/platforms/linux/arm-rpi3.toolchain.cmake ../../opencv`  
 
-
 8. Watch as cmake loads your current directory with files  
-
 
 9. Build and run an opencv program like before  
 
@@ -64,3 +59,5 @@ Most idiot proof way to do this is just copy all the files to your /usr/local/bi
 [opencv cross docs]: http://docs.opencv.org/3.0-beta/doc/tutorials/introduction/crosscompilation/arm_crosscompile_with_cmake.html#arm-linux-cross-compile)
 [DisplayImage.cpp]: https://github.com/HVA-FRC-3824/RPi3withOpenCV/blob/master/testOpenCVOnPi/DisplayImage.cpp
 [CMakeLists.txt]: https://github.com/HVA-FRC-3824/RPi3withOpenCV/blob/master/testOpenCVOnPi/CMakeLists.txt
+
+[xquartz]: https://xquartz.macosforge.org
