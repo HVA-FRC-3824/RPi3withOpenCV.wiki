@@ -30,34 +30,31 @@ This should allow you to see opencv windows
 ## Cross Compiling opencv code
 *(Referenced [opencv docs][opencv cross docs] for cross compiling)* 
 
-1. Downloaded latest opencv code from [opencv master] branch (you could also get the pre-packaged version, but the cmake files are configured differently and will require slightly different steps)
+1. Downloaded latest opencv code (`git checkout -b "v3.1.0" https://github.com/opencv/opencv`
 ..* Be sure to have cmake installed (`brew install cmake`, etc.)    
 
-3. Open opencv source code and navigate to `platforms/linux/`
-and make a new configuration for the raspberry pi (called mine `arm-rpi3.toolchain.cmake`) by copying an existing one
-..*(I copied `arm-gnueabi.toolchain.cmake`. This could be different depending on which version of the opencv source you have, make sure get the right one)    
-
-5. Edit the line that looks with `set(GNU_MACHINE "arm-linux-gnueabi" ...` replacing what is in the first quotes with the toolchain you want to use without `hf` suffix (in this case it would be `set(GNU_MACHINE "armv8-rpi3-linux-gnueabi"`)  
-..Save that file  
-
-6. Make a directory for cross compiling code and change working directory to it (cmake will load your current folder with files, so make sure you are in the right one.  
-
-7. Export environment variables `CC`, `CXX`, and `OpenCV_DIR` to be the location of the compilers and opencv folder
+2. Export environment variables `CC`, `CXX`, and `OpenCV_DIR` to tell cmake where the compiler and and opencv files are
 ..*EX: `export CC=/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/armv8-rpi3-linux-gnueabihf-gcc`
 ..*`export CXX=/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/armv8-rpi3-linux-gnueabihf-g++`
 ..*`export OpenCV_DIR=$(pwd)`
 
-8. Run cmake to setup the project: `cmake -DCMAKE_TOOLCHAIN_FILE=<path to the .cmake file created earlier> <path to opencv`  
-..EX: `cmake -DCMAKE_TOOLCHAIN_FILE=../../opencv/platforms/linux/arm-rpi3.toolchain.cmake ../../opencv`  
+4. Export environment variables `CC`, `CXX`, and `OpenCV_DIR` to tell cmake where the compiler and and opencv files are
+..*EX: `export CC=/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/armv8-rpi3-linux-gnueabihf-gcc`
+..*`export CXX=/Volumes/xtools/armv8-rpi3-linux-gnueabihf/bin/armv8-rpi3-linux-gnueabihf-g++`
+..*`export OpenCV_DIR=$(pwd)`
 
-9. Watch as cmake loads your current directory with files
+5. Make a directory for cross compiling opencv code. 
+..* cmake will load your current folder with files, so make sure you change your working directory to it
+
+6. Run cmake to setup the opencv project: `cmake <path to opencv>`
+..EX: `cmake ../../opencv`
+
+7. Watch as cmake loads your current directory with files
 ..* When it's done, build opencv with the `make` command (this will take a while)
+..* NOTE: I can't get opencv to build on my computer.. we might just try copying the .dylib files from the pi
 
-10. Build and run an opencv program like before (In a different folder). 
-cmake will use the CC, CXX, and OpenCV_DIR variables to configure the project
-
-_TODO: Is there a better way to do this?_  
-_TODO: Need to test linking to pi_  
+8. Build and run an opencv program like before (In a different folder). 
+cmake will use the CC, CXX, and OpenCV_DIR variables to configure the project and will attempt to use .dylib files from `$OpenCV_DIR/bin/` folder.
 
 [opencv master]: https://github.com/opencv/opencv
 [opencv cross docs]: http://docs.opencv.org/3.0-beta/doc/tutorials/introduction/crosscompilation/arm_crosscompile_with_cmake.html#arm-linux-cross-compile)
