@@ -49,19 +49,16 @@ This should allow you to see opencv windows
 
 7. Make a directory for cross compiling code and change working directory to it (cmake will load your current folder with files, so make sure you are in the right one  
 
-7. Run cmake to setup the project: `cmake -DCMAKE_TOOLCHAIN_FILE=<path to the .cmake file created earlier> <path to opencv`  
+8. Run cmake to setup the project: `cmake -DCMAKE_TOOLCHAIN_FILE=<path to the .cmake file created earlier> <path to opencv`  
 ..EX: `cmake -DCMAKE_TOOLCHAIN_FILE=../../opencv/platforms/linux/arm-rpi3.toolchain.cmake ../../opencv`  
 
-8. Watch as cmake loads your current directory with files  
+9. Watch as cmake loads your current directory with files  
 
-9. Set `OpenCV_DIR` to the path to your current directory (or just copy the path)
+10. export `export OpenCV_DIR=` to the path to your current directory and build opencv for the raspberry pi with the `make` command
 
-10. Build and run an opencv program like before (In a different folder), but tell cmake where you build opencv for the raspberry pi by setting the OpenCV_DIR cmake variable  
-..EX: `cmake -DOpenCV_DIR=$OpenCV_DIR`  
-..CMake with save this setting in `CMakeCache.txt`  
+11. Build and run an opencv program like before (In a different folder)
 
 _TODO: Is there a better way to do this?_  
-_TODO: Also do you need to build opencv?_  
 _TODO: Need to test linking to pi_  
 
 [opencv master]: https://github.com/opencv/opencv
