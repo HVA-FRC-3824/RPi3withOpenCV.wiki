@@ -17,7 +17,7 @@ Ran with
 `ssh pi@raspberrypi '/home/pi/test'`
 _NOTE: `ssh -X pi@raspberrypi` starts a remote xserver session on a system with [xquartz] installed
 This should allow you to see opencv windows
-`/etc/x11/xsession` starts the desktop, but isn't neccessary
+`/etc/X11/Xsession` starts the desktop, but isn't neccessary
 
 ## Testing opencv on raspberry pi
 1. connected to pi with ssh -X pi@raspberrypi
