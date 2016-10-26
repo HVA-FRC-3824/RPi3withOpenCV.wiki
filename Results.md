@@ -66,7 +66,7 @@ cmake will use the CC, CXX, and OpenCV_DIR variables to configure the project an
 
 4. running `cmake .` will cause cmake to find all files in the include and lib directories
 
-5. running `make` will compile the project and attempt to link it against shared libraries
+5. running `make` will compile the project and attempt to link it against shared libraries  
 ..**NOTE: make will expect a `libc.so.6` to be in `/lib/arm-linux-gnueabihf/`**
 
 [opencv master]: https://github.com/opencv/opencv
