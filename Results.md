@@ -28,6 +28,7 @@ This should allow you to see opencv windows
 6. Ran with `./DisplayImage`
 
 ## Cross Compiling opencv code
+*(currently doesn't work on macOS)*
 *(Referenced [opencv docs][opencv cross docs] for cross compiling)* 
 
 1. Downloaded latest opencv code (`git checkout -b "v3.1.0" https://github.com/opencv/opencv`
@@ -55,6 +56,18 @@ This should allow you to see opencv windows
 
 8. Build and run an opencv program like before (In a different folder).  
 cmake will use the CC, CXX, and OpenCV_DIR variables to configure the project and will attempt to use .dylib files from `$OpenCV_DIR/bin/` folder.
+
+## Cross Compiling using opencv shared libraries
+1. make `include` dir with all need opencv header files
+
+2. make `rpi-lib` dir with all shared objects and their dependencies
+
+3. make CMakeLists.txt file using example from this repository
+
+4. running `cmake .` will cause cmake to find all files in the include and lib directories
+
+5. running `make` will compile the project and attempt to link it against shared libraries
+..**NOTE: make will expect a `libc.so.6` to be in `/lib/arm-linux-gnueabihf/`**
 
 [opencv master]: https://github.com/opencv/opencv
 [opencv cross docs]: http://docs.opencv.org/3.0-beta/doc/tutorials/introduction/crosscompilation/arm_crosscompile_with_cmake.html#arm-linux-cross-compile)
