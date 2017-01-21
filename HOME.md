@@ -2,7 +2,7 @@
 
 ## TASKS
 
-* **Get code running on the RaspberryPI
+* **Get code running on the RaspberryPI**
 * Add a realtime timestamp to the frame information so we can correlate the files to actual matches
 * Configuration file - read by the RPI (semi-permanent)
 * TCP connection from RoboRio TO RPI (for dynamic update)
